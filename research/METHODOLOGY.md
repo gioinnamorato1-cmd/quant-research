@@ -55,5 +55,9 @@ committed.
 
 ## 7. Outcome to date
 
-300+ pre-registered tests; the large majority rejected. Two strategies remain
-active: JoV2 (paper trading) and I052 (out-of-sample validation).
+300+ pre-registered tests; the large majority rejected.
+
+- **JoV2** (equities): paper trading
+- **T0E** (SPX options): passed sealed hold-out; paper-trading build in progress
+- **I052** (rates): historically significant but failed its 2026 check; parked
+  rather than re-tuned, with a futures replication pre-registered

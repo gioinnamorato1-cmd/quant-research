@@ -35,12 +35,17 @@ tried before it.
 
 ## Current results
 
-| Strategy | Type | Status |
-|---|---|---|
-| **JoV2** | Market-exposure model (equities) | Backtest 2002–2026: **12.4%** annual return vs **10.0%** SPY, Sharpe **0.81** vs **0.51**, max drawdown **27%** vs **55%**. Paper trading since Nov 2026. |
-| **I052** | Month-end bond rebalancing (rates) | In out-of-sample validation. |
+| Strategy | Type | Key results | Status |
+|---|---|---|---|
+| **JoV2** | Market-exposure model (equities) | Backtest 2002–2026: **12.4%** annual return vs **10.0%** SPY, Sharpe **0.81** vs **0.51**, max drawdown **27%** vs **55%** | Paper trading since Nov 2026 |
+| **T0E** | SPX 0DTE short strangles (options) | 2016–2026 with real option quotes: Sharpe **0.80**, max drawdown **4.6%**, 1,655 trades. Sealed hold-out (2025–26): Sharpe **1.21** vs **0.07** for the plain version. PBO **8.2%**. Correlation to JoV2: **0.06** | Hold-out passed; paper-trading build in progress |
+| **I052** | Month-end Treasury rebalancing (rates) | Month-end windows **+36.5 bp** vs +0.7 bp otherwise (TLT 2010–26, t = 3.55); passed 2× costs; effect absent before bond index funds existed | Parked: 2026 out-of-sample failed, edge weakening |
 
-See [`research/`](research/) for write-ups.
+I052 is included deliberately: a strategy with strong historical evidence that
+was **parked rather than re-tuned** when out-of-sample results turned negative.
+That decision is the process working as designed.
+
+See [`research/`](research/) for full write-ups.
 
 ## Repository layout
 
@@ -53,8 +58,9 @@ validation/
   preregister.py        SHA-256 fingerprinting of hypothesis specs
 research/
   METHODOLOGY.md        Full research protocol
-  JoV2.md               Strategy summary (no rules disclosed)
-  I052.md               Hypothesis summary (no rules disclosed)
+  JoV2.md               Equity market-exposure model
+  T0E_spx_short_strangles.md       SPX 0DTE options strategy
+  I052_month_end_treasury.md       Month-end Treasury rebalancing (rates)
 tests/                  Unit tests for the toolkit
 ```
 
